@@ -31,62 +31,8 @@ export const ApplicationProvider = ({ children }) => {
       return d.toISOString()
     }
 
-    const seedData = [
-      {
-        id: 'app-seed-1',
-        company: 'Google',
-        role: 'Senior Software Engineer',
-        location: 'Mountain View, CA',
-        applicantName: 'Sujal Patel',
-        phone: '9876543210',
-        resume: 'resume.pdf',
-        status: 'Offer',
-        appliedAt: daysAgo(14),
-        rescheduleCount: 0,
-        rescheduleRequests: [],
-        createdAt: daysAgo(14),
-      },
-      {
-        id: 'app-seed-2',
-        company: 'Apple',
-        role: 'iOS Developer',
-        location: 'Cupertino, CA',
-        applicantName: 'Sujal Patel',
-        phone: '9876543210',
-        resume: 'resume.pdf',
-        status: 'Offer',
-        appliedAt: daysAgo(10),
-        rescheduleCount: 0,
-        rescheduleRequests: [],
-        createdAt: daysAgo(10),
-      },
-      {
-        id: 'app-seed-3',
-        company: 'Meta',
-        role: 'React Engineer',
-        location: 'Menlo Park, CA',
-        applicantName: 'Sujal Patel',
-        phone: '9876543210',
-        resume: 'resume.pdf',
-        status: 'Rejected',
-        appliedAt: daysAgo(7),
-        rescheduleCount: 0,
-        rescheduleRequests: [],
-        createdAt: daysAgo(7),
-      },
-    ]
-
     if (savedApplications) {
-      const existing = JSON.parse(savedApplications)
-      const existingIds = new Set(existing.map((a) => a.id))
-      // Merge seed records that are not already present
-      const merged = [
-        ...existing,
-        ...seedData.filter((s) => !existingIds.has(s.id)),
-      ]
-      setApplications(merged)
-    } else {
-      setApplications(seedData)
+      setApplications(JSON.parse(savedApplications))
     }
     setLoading(false)
   }, [])
