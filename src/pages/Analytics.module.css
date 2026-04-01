@@ -1,0 +1,555 @@
+.analyticsPage {
+  display: flex;
+  flex-direction: column;
+  gap: 2rem;
+  padding: 0.5rem 0;
+}
+
+/* ── Header ── */
+.header {
+  margin-bottom: 0.5rem;
+}
+
+.header h1 {
+  margin: 0 0 0.25rem;
+  font-size: 2rem;
+  font-weight: 700;
+  color: var(--color-text-primary);
+}
+
+.headerSub {
+  margin: 0;
+  color: var(--color-text-secondary);
+  font-size: 0.95rem;
+}
+
+/* ── Metrics ── */
+.metricsGrid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
+  gap: 1.25rem;
+}
+
+.metricCard {
+  background: var(--color-bg-white);
+  border: 1px solid var(--color-border);
+  border-radius: 12px;
+  padding: 1.5rem;
+  text-align: center;
+  transition: all 0.25s;
+  position: relative;
+  overflow: hidden;
+}
+
+[data-theme='dark'] .metricCard {
+  background-color: #252a40;
+  border-color: #3d4568;
+}
+
+.metricCard::before {
+  content: '';
+  position: absolute;
+  top: 0; left: 0; right: 0;
+  height: 3px;
+  background: linear-gradient(90deg, #6366f1, #8b5cf6);
+}
+
+.metricCard:hover {
+  box-shadow: 0 6px 24px rgba(99, 102, 241, 0.15);
+  border-color: #6366f1;
+  transform: translateY(-2px);
+}
+
+.metricIcon {
+  font-size: 1.75rem;
+  margin-bottom: 0.5rem;
+}
+
+.metricLabel {
+  font-size: 0.78rem;
+  color: var(--color-text-secondary);
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  margin-bottom: 0.4rem;
+}
+
+.metricValue {
+  font-size: 2.25rem;
+  font-weight: 800;
+  color: var(--color-primary);
+}
+
+/* ── Charts ── */
+.chartsGrid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(380px, 1fr));
+  gap: 1.5rem;
+}
+
+.chartCard {
+  background: var(--color-bg-white);
+  border: 1px solid var(--color-border);
+  border-radius: 12px;
+  padding: 1.75rem;
+}
+
+[data-theme='dark'] .chartCard {
+  background-color: #252a40;
+  border-color: #3d4568;
+}
+
+.chartCard h2 {
+  margin: 0 0 1.25rem;
+  font-size: 1.05rem;
+  font-weight: 700;
+  color: var(--color-text-primary);
+}
+
+.chartContainer {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  width: 100%;
+}
+
+.noData {
+  text-align: center;
+  color: var(--color-text-tertiary);
+  padding: 3rem 1rem;
+  font-size: 0.9rem;
+}
+
+/* ── Summary Card ── */
+.summaryCard {
+  background: var(--color-bg-white);
+  border: 1px solid var(--color-border);
+  border-radius: 12px;
+  padding: 1.75rem;
+}
+
+[data-theme='dark'] .summaryCard {
+  background-color: #252a40;
+  border-color: #3d4568;
+}
+
+.summaryCard h2 {
+  margin: 0 0 1.25rem;
+  font-size: 1.05rem;
+  font-weight: 700;
+  color: var(--color-text-primary);
+}
+
+.summaryTable {
+  display: flex;
+  flex-direction: column;
+  border: 1px solid var(--color-border);
+  border-radius: 8px;
+  overflow: hidden;
+}
+
+[data-theme='dark'] .summaryTable {
+  border-color: #3d4568;
+}
+
+.summaryHeader {
+  display: grid;
+  grid-template-columns: 1fr 1fr 1fr;
+  background-color: var(--color-bg-light);
+  font-weight: 700;
+  color: var(--color-text-primary);
+  padding: 0.875rem 1rem;
+  border-bottom: 1px solid var(--color-border);
+  font-size: 0.85rem;
+}
+
+[data-theme='dark'] .summaryHeader {
+  background-color: #1e2235;
+  border-bottom-color: #3d4568;
+}
+
+.summaryRow {
+  display: grid;
+  grid-template-columns: 1fr 1fr 1fr;
+  padding: 0.875rem 1rem;
+  border-bottom: 1px solid var(--color-border);
+  align-items: center;
+  color: var(--color-text-secondary);
+  font-size: 0.88rem;
+  transition: background 0.15s;
+}
+
+[data-theme='dark'] .summaryRow {
+  border-bottom-color: #3d4568;
+  color: var(--color-text-secondary);
+}
+
+.summaryRow:hover {
+  background: var(--color-bg-light);
+}
+
+[data-theme='dark'] .summaryRow:hover {
+  background: #1e2235;
+}
+
+.summaryRow:last-child {
+  border-bottom: none;
+}
+
+.summaryRow span {
+  display: flex;
+  align-items: center;
+  gap: 0.65rem;
+}
+
+.statusDot {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  flex-shrink: 0;
+}
+
+/* ── Applied Jobs Section ── */
+.appliedSection {
+  background: var(--color-bg-white);
+  border: 1px solid var(--color-border);
+  border-radius: 12px;
+  padding: 1.75rem;
+}
+
+[data-theme='dark'] .appliedSection {
+  background-color: #252a40;
+  border-color: #3d4568;
+}
+
+.appliedSectionHeader {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 1.5rem;
+}
+
+.appliedSectionHeader h2 {
+  margin: 0;
+  font-size: 1.15rem;
+  font-weight: 700;
+  color: var(--color-text-primary);
+}
+
+.appliedCount {
+  background: var(--color-primary-light);
+  color: var(--color-primary);
+  font-size: 0.8rem;
+  font-weight: 700;
+  padding: 0.25rem 0.75rem;
+  border-radius: 20px;
+}
+
+.noApplications {
+  text-align: center;
+  padding: 3rem 1rem;
+  color: var(--color-text-secondary);
+}
+
+.noApplications span {
+  font-size: 2.5rem;
+  display: block;
+  margin-bottom: 0.75rem;
+}
+
+.noApplications p {
+  margin: 0;
+  font-size: 0.95rem;
+}
+
+.appliedJobsList {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+.appliedJobCard {
+  background: var(--color-bg-light);
+  border: 1px solid var(--color-border);
+  border-radius: 12px;
+  padding: 1.25rem 1.5rem;
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 1.25rem;
+  transition: box-shadow 0.2s, border-color 0.2s;
+}
+
+[data-theme='dark'] .appliedJobCard {
+  background-color: #1e2235;
+  border-color: #3d4568;
+}
+
+.appliedJobCard:hover {
+  box-shadow: 0 4px 20px rgba(99, 102, 241, 0.12);
+  border-color: var(--color-primary);
+}
+
+.appliedJobLeft {
+  display: flex;
+  gap: 1rem;
+  flex: 1;
+}
+
+.appliedJobLogo {
+  width: 48px;
+  height: 48px;
+  border-radius: 12px;
+  background: linear-gradient(135deg, #6366f1, #8b5cf6);
+  color: white;
+  font-weight: 800;
+  font-size: 1.25rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.appliedJobInfo {
+  flex: 1;
+}
+
+.appliedJobInfo h3 {
+  margin: 0 0 0.2rem;
+  font-size: 1.05rem;
+  font-weight: 700;
+  color: var(--color-text-primary);
+}
+
+.appliedJobCompany {
+  margin: 0 0 0.5rem;
+  color: var(--color-text-secondary);
+  font-size: 0.9rem;
+  font-weight: 500;
+}
+
+.appliedJobMeta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  font-size: 0.8rem;
+  color: var(--color-text-tertiary);
+  margin-bottom: 0.6rem;
+}
+
+.appliedJobDesc {
+  margin: 0 0 0.6rem;
+  color: var(--color-text-secondary);
+  font-size: 0.85rem;
+  line-height: 1.55;
+}
+
+.appliedJobTags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.35rem;
+}
+
+.appliedTag {
+  background: var(--color-primary-light);
+  color: var(--color-primary);
+  padding: 0.2rem 0.55rem;
+  border-radius: 20px;
+  font-size: 0.7rem;
+  font-weight: 600;
+}
+
+[data-theme='dark'] .appliedTag {
+  background-color: #1e1b4b;
+  color: #a5b4fc;
+}
+
+.appliedJobRight {
+  flex-shrink: 0;
+  padding-top: 0.25rem;
+}
+
+.appliedStatus {
+  padding: 0.35rem 1rem;
+  border-radius: 20px;
+  font-size: 0.78rem;
+  font-weight: 700;
+  border: 1.5px solid;
+  white-space: nowrap;
+}
+
+/* ── Interview date badge ── */
+.interviewDateBadge {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
+  background: #fef3c7;
+  color: #b45309;
+  border: 1px solid #fbbf24;
+  padding: 0.2rem 0.65rem;
+  border-radius: 20px;
+  font-size: 0.78rem;
+  font-weight: 700;
+}
+
+[data-theme='dark'] .interviewDateBadge {
+  background: #451a0322;
+  color: #fbbf24;
+  border-color: #f59e0b55;
+}
+
+/* ── Reschedule box ── */
+.rescheduleBox {
+  margin-top: 0.85rem;
+  padding: 1rem 1.1rem;
+  background: var(--color-bg-white);
+  border: 1.5px dashed #f59e0b;
+  border-radius: 10px;
+}
+
+[data-theme='dark'] .rescheduleBox {
+  background-color: #1e2235;
+  border-color: #f59e0b88;
+}
+
+.rescheduleTitle {
+  margin: 0 0 0.65rem;
+  font-size: 0.88rem;
+  font-weight: 700;
+  color: var(--color-text-primary);
+}
+
+.oneTimeNote {
+  font-weight: 500;
+  color: var(--color-text-tertiary);
+  font-size: 0.78rem;
+}
+
+.rescheduleRow {
+  display: flex;
+  gap: 0.65rem;
+  align-items: center;
+  flex-wrap: wrap;
+}
+
+.rescheduleInput {
+  padding: 0.5rem 0.75rem;
+  border: 1.5px solid var(--color-border);
+  border-radius: 7px;
+  font-size: 0.88rem;
+  color: var(--color-text-primary);
+  background: var(--color-bg-light);
+  cursor: pointer;
+}
+
+[data-theme='dark'] .rescheduleInput {
+  background-color: #252a40;
+  border-color: #3d4568;
+  color: #f1f5f9;
+  color-scheme: dark;
+}
+
+.reschedulebtn {
+  padding: 0.5rem 1.1rem;
+  background: linear-gradient(135deg, #f59e0b, #d97706);
+  color: white;
+  border: none;
+  border-radius: 7px;
+  font-weight: 700;
+  font-size: 0.85rem;
+  cursor: pointer;
+  transition: all 0.2s;
+}
+
+.rescheduleBtn {
+  padding: 0.5rem 1.1rem;
+  background: linear-gradient(135deg, #f59e0b, #d97706);
+  color: white;
+  border: none;
+  border-radius: 7px;
+  font-weight: 700;
+  font-size: 0.85rem;
+  cursor: pointer;
+  transition: all 0.2s;
+}
+
+.rescheduleBtn:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 4px 12px rgba(245, 158, 11, 0.4);
+}
+
+.rescheduleError {
+  margin: 0.4rem 0 0;
+  font-size: 0.78rem;
+  color: #ef4444;
+  font-weight: 600;
+}
+
+/* ── Rescheduled confirmation ── */
+.rescheduledBadge {
+  margin-top: 0.75rem;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  background: #d1fae5;
+  color: #065f46;
+  border: 1px solid #6ee7b7;
+  padding: 0.4rem 0.85rem;
+  border-radius: 8px;
+  font-size: 0.82rem;
+  font-weight: 700;
+}
+
+[data-theme='dark'] .rescheduledBadge {
+  background: #064e3b33;
+  color: #34d399;
+  border-color: #34d39955;
+}
+
+/* ── Responsive ── */
+@media (max-width: 1200px) {
+  .chartsGrid {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 768px) {
+  .analyticsPage {
+    gap: 1.25rem;
+  }
+
+  .header h1 {
+    font-size: 1.6rem;
+  }
+
+  .metricsGrid {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 0.875rem;
+  }
+
+  .metricCard {
+    padding: 1.1rem;
+  }
+
+  .metricValue {
+    font-size: 1.75rem;
+  }
+
+  .chartCard,
+  .summaryCard,
+  .appliedSection {
+    padding: 1.25rem;
+  }
+
+  .summaryHeader,
+  .summaryRow {
+    grid-template-columns: 2fr 1fr 1fr;
+    padding: 0.75rem;
+    font-size: 0.82rem;
+  }
+
+  .appliedJobCard {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+}
