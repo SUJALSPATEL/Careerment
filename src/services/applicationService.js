@@ -1,5 +1,3 @@
-// Simulated API service for applications
-// This layer makes it easy to transition to a real backend API
 
 export const applicationService = {
   // Simulate API delay
@@ -18,6 +16,7 @@ export const applicationService = {
 
   async updateApplication(id, data) {
     await this.delay()
+    
     return Promise.resolve({ success: true, data: { id, ...data } })
   },
 
